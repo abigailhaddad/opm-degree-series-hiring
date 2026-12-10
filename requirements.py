@@ -85,6 +85,8 @@ def build(src="opm_scraped_requirements_source.csv", kinds="opm_degree_series_ev
     s = pd.read_csv(src, dtype=str).fillna("")
     k = pd.read_csv(kinds, dtype=str)[["series_num", "requirement_kind"]]
     s = s.merge(k, on="series_num")
+    ex = json.load(open("not_education_required.json")); ex.pop("_comment")
+    s = s[~s.series_num.isin(ex)]
     rows = []
     for r in s.itertuples():
         if r.requirement_kind == "student enrollment": p, a, b = from_group(r.group_standard_text)

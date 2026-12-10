@@ -1,5 +1,5 @@
 group,hires_2024,hires_2025,hires_2026,pct_of_all_2024,pct_of_all_2025,pct_of_all_2026
 TOTAL new hires + transfers in (all series),275917,126058,158690,100.0,100.0,100.0
-"degree/education-required series, excl. student trainee (123)",61732,26200,37675,22.4,20.8,23.7
-"  + student-trainee series (23, enrollment requirement)",9936,1347,3368,3.6,1.1,2.1
-all 146 'mandatory' series,71668,27547,41043,26.0,21.9,25.9
+"education-required series, excl. student trainee (111 series)",58190,25228,36285,21.1,20.0,22.9
+"  + student-trainee series (23 series, enrollment requirement)",9936,1347,3368,3.6,1.1,2.1
+all 134 education-required series incl. student trainee,68126,26575,39653,24.7,21.1,25.0

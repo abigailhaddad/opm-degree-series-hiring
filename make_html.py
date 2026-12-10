@@ -20,11 +20,13 @@ def spec(df, title, note, pct_cols=(), text_cols=()):
     data = json.loads(df.astype(object).where(df.notna(), None).to_json(orient="values"))
     return {"title": title, "note": note, "cols": cols, "data": data}
 
+excl = build.excluded_table(con, tiers)
 reqs = requirements.build()
 reqs = reqs[["series", "opm_title", "requirement_kind", "hours_mentioned", "text_has_combination_of_education_and_experience", "text_mentions_license_or_registration", "text_mentions_accredited", "requirement_passage", "note", "passage_contains_experience_text", "passage_ends_at", "opm_url"]]
 tables = [
  spec(share, "Share of all new hires + transfers in that went into education-required series", "Denominator = every accession in scope, all series. Student-trainee series are shown separately; their requirement is school enrollment."),
  spec(reqs, "Specific degree / coursework requirement for each series (OPM's wording)", "Verbatim from OPM's qualification standard, from the start of the basic requirements to the first experience heading or experience subsection (or the end of the page). 'passage contains experience text' marks passages where a Specialized/General/Additional Experience or Quality Ranking marker is still inside. Click a passage to expand. Hours, license, accredited and combination columns are text matches on that passage."),
+ spec(excl, "Dropped: OPM lets you qualify on experience alone, so these are not education-required", "The classifier tagged these mandatory, but OPM's standard offers an experience-only route (quote from OPM's text). 0807 is a judgment call. Hires shown for reference; they are excluded from every other table."),
  spec(res.drop(columns=["hiring_any_year"]), "Every education-required series: hires by effective year", "Percent columns are % of all new hires + transfers in that year. 2026 is partial (through the October 2026 release)."),
 ]
 html = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>OPM education-required hires</title>

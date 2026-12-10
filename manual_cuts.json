@@ -3,27 +3,85 @@
   "engineering_0800_group": {
     "applies_to": "all series whose text is OPM's GS-0800 engineering group text",
     "reason": "Kept A. Degree, B. Combination (registration, written test, specified courses, related curriculum) and the Note. Dropped grade-credit provisions (superior academic achievement, and the 5-year/160-semester-hour program credit toward GS-7), experience definitions, graduate-education credit, selective factors, registration policy, college teaching, program evaluation guide and series list.",
-    "drop": [["Additional Experience and Training Provisions for Graduates of Engineering Programs:", null]]
+    "drop": [
+      [
+        "Additional Experience and Training Provisions for Graduates of Engineering Programs:",
+        null
+      ]
+    ]
   },
-  "0193": {"reason": "Kept degree coursework and combination route. Dropped the experience-only alternative.", "note": "OPM text also offers a route based on 4 years of archeological work experience instead of education.",
-           "drop": [["OR Experience Four years of archeological work experience", null]]},
-  "0512": {"reason": "Kept degree, combination, CPA certificate, graduate education. Dropped specialized experience by grade.",
-           "drop": [["Specialized Experience Qualifying specialized experience", null]]},
-  "0644": {"reason": "Kept the three education routes and the evaluation of qualifying coursework. Dropped acceptable-experience description and grade-level experience/graduate-credit rules.",
-           "drop": [["Acceptable experience is responsible professional or technician experience", "Evaluation of Education and Experience:"],
-                    ["For positions GS-7 through GS-15 (or equivalent)", null]]},
-  "0701": {"reason": "Kept DVM degree and foreign-graduate equivalency/English-proficiency provisions. Dropped GS-12+ experience, graduate-study, residency and board-certification grade credit.",
-           "drop": [["Basic requirements to qualify for positions at the GS-12 or equivalent grade level and above:", null]]},
-  "1102": {"reason": "Kept bachelor's degree or 24 semester hours (any major / business fields), the education-by-grade table, graduate education fields, and the GS-13+ bachelor's/24-hour requirement. Dropped experience notes, training/experience prerequisites, exceptions and waiver.",
-           "drop": [["Note - For positions at GS-7 through GS-12", "Basic Requirements for GS-13 and Above:"],
-                    ["Completion of all mandatory training prescribed", "A 4-year course of study leading to a bachelor's degree, that included"],
-                    ["Exceptions: Employees in GS-1102 positions will be considered to have met the standard for positions they occupy on January 1, 2000. This also applies", null]]},
-  "1361": {"reason": "Kept education/training section. Dropped the experience alternative and specialized experience.", "note": "OPM text also offers qualification through general experience (e.g. flying time) instead of education.",
-           "drop": [["or Experience General Experience (for GS-5 positions)", null]]},
-  "1510": {"reason": "Kept the bachelor's/24-hour/12-hour-math requirement, the education-and-experience combination, and the 24-hour coursework base for the alternate route. Dropped the series definition, the grade-by-grade ladder and the actuarial-exam credit route (which pairs exams with experience).",
-           "drop": [["Series definition:", "Basic Requirements Applicants may qualify"],
-                    ["GS-07 or Equivalent Grade Level: Applicants must meet one of the following requirements: Eligibility under the superior", "Paragraph B. Special Alternate Means"],
-                    ["Successful completion of appropriate examinations offered by the Society of Actuaries", null]]},
-  "1725": {"reason": "Kept degree fields and the public-health-school graduate-study sentence. Dropped professional experience and specialized experience.",
-           "drop": [["Professional experience must have been in the field of public health education", null]]}
+  "0512": {
+    "reason": "Kept degree, combination, CPA certificate, graduate education. Dropped specialized experience by grade.",
+    "drop": [
+      [
+        "Specialized Experience Qualifying specialized experience",
+        null
+      ]
+    ]
+  },
+  "0644": {
+    "reason": "Kept the three education routes and the evaluation of qualifying coursework. Dropped acceptable-experience description and grade-level experience/graduate-credit rules.",
+    "drop": [
+      [
+        "Acceptable experience is responsible professional or technician experience",
+        "Evaluation of Education and Experience:"
+      ],
+      [
+        "For positions GS-7 through GS-15 (or equivalent)",
+        null
+      ]
+    ]
+  },
+  "0701": {
+    "reason": "Kept DVM degree and foreign-graduate equivalency/English-proficiency provisions. Dropped GS-12+ experience, graduate-study, residency and board-certification grade credit.",
+    "drop": [
+      [
+        "Basic requirements to qualify for positions at the GS-12 or equivalent grade level and above:",
+        null
+      ]
+    ]
+  },
+  "1102": {
+    "reason": "Kept bachelor's degree or 24 semester hours (any major / business fields), the education-by-grade table, graduate education fields, and the GS-13+ bachelor's/24-hour requirement. Dropped experience notes, training/experience prerequisites, exceptions and waiver.",
+    "drop": [
+      [
+        "Note - For positions at GS-7 through GS-12",
+        "Basic Requirements for GS-13 and Above:"
+      ],
+      [
+        "Completion of all mandatory training prescribed",
+        "A 4-year course of study leading to a bachelor's degree, that included"
+      ],
+      [
+        "Exceptions: Employees in GS-1102 positions will be considered to have met the standard for positions they occupy on January 1, 2000. This also applies",
+        null
+      ]
+    ]
+  },
+  "1510": {
+    "reason": "Kept the bachelor's/24-hour/12-hour-math requirement, the education-and-experience combination, and the 24-hour coursework base for the alternate route. Dropped the series definition, the grade-by-grade ladder and the actuarial-exam credit route (which pairs exams with experience).",
+    "drop": [
+      [
+        "Series definition:",
+        "Basic Requirements Applicants may qualify"
+      ],
+      [
+        "GS-07 or Equivalent Grade Level: Applicants must meet one of the following requirements: Eligibility under the superior",
+        "Paragraph B. Special Alternate Means"
+      ],
+      [
+        "Successful completion of appropriate examinations offered by the Society of Actuaries",
+        null
+      ]
+    ]
+  },
+  "1725": {
+    "reason": "Kept degree fields and the public-health-school graduate-study sentence. Dropped professional experience and specialized experience.",
+    "drop": [
+      [
+        "Professional experience must have been in the field of public health education",
+        null
+      ]
+    ]
+  }
 }

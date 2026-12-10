@@ -22,7 +22,10 @@ def series_table():
     m["mandatory_type"] = m.series_num.map(lambda s: "professional" if s in prof else "qualification")
     ev = pd.read_csv("opm_degree_series_evidence.csv", dtype=str)[["series_num", "requirement_kind", "text_mentions_experience_alone"]]
     m = m.merge(ev, on="series_num", how="left")
-    assert m.requirement_kind.notna().all() and len(m) == 146
+    ex = json.load(open("not_education_required.json")); ex.pop("_comment")
+    assert set(ex) <= set(m.series_num), "excluded series not in the mandatory tier"
+    m = m[~m.series_num.isin(ex)].reset_index(drop=True)
+    assert m.requirement_kind.notna().all()
     m.loc[m.requirement_kind == "student enrollment", "mandatory_type"] = ""  # professional/qualification applies to degree series only
     return tiers, m
 
@@ -90,10 +93,27 @@ def share_table(con, tiers, res):
     deg = res[~res.requirement_kind.str.startswith("student enrollment")]
     rows = {
         "TOTAL new hires + transfers in (all series)": tot,
-        "degree/education-required series, excl. student trainee (123)": pd.Series({y: int(deg[f"hires_{y}"].sum()) for y in YEARS}),
-        "  + student-trainee series (23, enrollment requirement)": pd.Series({y: int(trainee[f"hires_{y}"].sum()) for y in YEARS}),
+        f"education-required series, excl. student trainee ({len(deg)} series)": pd.Series({y: int(deg[f"hires_{y}"].sum()) for y in YEARS}),
+        f"  + student-trainee series ({len(trainee)} series, enrollment requirement)": pd.Series({y: int(trainee[f"hires_{y}"].sum()) for y in YEARS}),
     }
     out = pd.DataFrame(rows).T
-    out.loc["all 146 'mandatory' series"] = out.iloc[1] + out.iloc[2]
+    out.loc[f"all {len(res)} education-required series incl. student trainee"] = out.iloc[1] + out.iloc[2]
     pct = (100 * out.div(tot, axis=1)).round(1)
     return out, pct, p
+
+
+def excluded_table(con, tiers):
+    """Series tagged 'mandatory' by the classifier but dropped: OPM's standard has an experience-only route. Quote pulled from OPM text."""
+    import requirements as q
+    ex = json.load(open("not_education_required.json")); ex.pop("_comment")
+    src = pd.read_csv("opm_scraped_requirements_source.csv", dtype=str).fillna("").set_index("series_num")
+    cols = ", ".join(f"count(*) filter (where eff_year='{y}')::int as hires_{y}" for y in YEARS)
+    hires = con.sql(f"select series, {cols} from hires where eff_year in ({','.join(repr(str(y)) for y in YEARS)}) group by series").df().set_index("series")
+    rows = []
+    for s, spec in sorted(ex.items()):
+        t = q.clean(src.loc[s].requirement_html or src.loc[s].requirement_text); i = t.find(spec["anchor"])
+        assert i >= 0, f"anchor not found for {s}"
+        rows.append({"series": s, "opm_title": src.loc[s].series_title, "judgment_call": spec["judgment"],
+                     "opm_quote": t[i:i + 300], "opm_url": src.loc[s].url,
+                     **{f"hires_{y}": int(hires[f"hires_{y}"].get(s, 0)) for y in YEARS}})
+    return pd.DataFrame(rows)
