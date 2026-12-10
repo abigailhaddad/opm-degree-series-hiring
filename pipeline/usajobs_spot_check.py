@@ -60,6 +60,6 @@ def run():
 
 if __name__ == "__main__":
     d, by, samp, n_all = run()
-    by.to_csv("usajobs_spot_check_by_series.csv", index=False); samp.to_csv("usajobs_spot_check_sample.csv", index=False)
+    pass
     print(f"{n_all} postings in our series; {len(d)} General Schedule; months {MONTHS}")
     print(d.groupby("group").agg(n=("cn", "count"), states_education=("states_education", "mean"), reproduces=("reproduces_opm", "mean"), exp_only=("exp_only_route", "mean")).round(3))
