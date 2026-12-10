@@ -23,6 +23,7 @@ def series_table():
     ev = pd.read_csv("opm_degree_series_evidence.csv", dtype=str)[["series_num", "requirement_kind", "text_mentions_experience_alone"]]
     m = m.merge(ev, on="series_num", how="left")
     assert m.requirement_kind.notna().all() and len(m) == 146
+    m.loc[m.requirement_kind == "student enrollment", "mandatory_type"] = ""  # professional/qualification applies to degree series only
     return tiers, m
 
 
@@ -85,8 +86,8 @@ def share_table(con, tiers, res):
     p = d.pivot(index="grp", columns="y", values="n").fillna(0).astype(int)
     p.columns = [int(c) for c in p.columns]
     tot = p.sum()
-    trainee = res[res.requirement_kind.str.startswith("current student")]
-    deg = res[~res.requirement_kind.str.startswith("current student")]
+    trainee = res[res.requirement_kind.str.startswith("student enrollment")]
+    deg = res[~res.requirement_kind.str.startswith("student enrollment")]
     rows = {
         "TOTAL new hires + transfers in (all series)": tot,
         "degree/education-required series, excl. student trainee (123)": pd.Series({y: int(deg[f"hires_{y}"].sum()) for y in YEARS}),

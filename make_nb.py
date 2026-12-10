@@ -13,7 +13,7 @@ md("## The tab: every education-required series")
 code("res.drop(columns=['hiring_any_year']).style.hide(axis='index')")
 md("## Series actually hiring")
 code("""num=[f'hires_{y}' for y in YEARS]
-core=res[~res.requirement_kind.str.startswith('current student')]
+core=res[~res.requirement_kind.str.startswith('student enrollment')]
 print('education-required series:', len(res), '| with >=1 hire in 2024-26:', int(res.hiring_any_year.sum()))
 for y in YEARS: print(y, 'series with >=1 hire:', int((res[f'hires_{y}']>0).sum()))
 core.assign(total=core[num].sum(axis=1)).sort_values('total', ascending=False).head(10)[['series','ehri_title']+num+['total']]""")
