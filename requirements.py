@@ -52,6 +52,17 @@ def from_group(t):
     return " ".join(keep), "CSST group standard: sentences mentioning enrollment/credit hours/degree", "n/a"
 
 
+# Experience subsections whose heading sits below the h2/h3 level (so the heading split missed them). Deliberately narrow:
+# mid-sentence mentions of "specialized experience" and tables that pair education with experience by grade are NOT cut.
+TEXT_STOP = re.compile(r"Evaluation of Experience|Specialized Experience:")
+
+
+def trim_at_text_marker(p):
+    m = TEXT_STOP.search(p)
+    return (p[:m.start()].strip(), "text marker: " + m.group(0).strip()) if m and m.start() > 100 else (p, "")
+
+
+EXP_MARK = re.compile(r"Evaluation of Experience|Specialized Experience|General Experience|Additional Experience|Quality Ranking|Selective Placement", re.I)
 HOURS = re.compile(r"(?:at least |a minimum of |minimum of |total(?:ing)? )?(\d+)\s+(semester|quarter)\s+hours?", re.I)
 
 
@@ -67,9 +78,13 @@ def build(src="opm_scraped_requirements_source.csv", kinds="opm_degree_series_ev
         fallback = ""
         if not p:  # no recognizable heading: keep the whole page text rather than drop it
             p, a, b, fallback = clean(r.requirement_html or r.requirement_text), "(whole page; no heading matched)", "END OF PAGE", "yes"
+        cut_method = "heading" if b not in ("END OF PAGE", "n/a") else "none"
+        if cut_method == "none" and r.requirement_kind != "student enrollment" and r.requirement_source != "eng_pdf":
+            p2, how = trim_at_text_marker(p)
+            if how: p, b, cut_method = p2, how, "text marker"
         hrs = sorted({f"{n} {u.lower()} hours" for n, u in HOURS.findall(p)}, key=lambda x: int(x.split()[0]))
         rows.append({"series": r.series_num, "opm_title": r.series_title, "requirement_kind": r.requirement_kind,
-                     "requirement_passage": p, "passage_starts_at": a, "passage_ends_at": b, "cut_by_experience_heading": b not in ("END OF PAGE", "n/a"), "whole_page_fallback": fallback,
+                     "requirement_passage": p, "passage_starts_at": a, "passage_ends_at": b, "cut_method": cut_method, "passage_contains_experience_text": bool(EXP_MARK.search(p)) and r.requirement_kind != "student enrollment", "whole_page_fallback": fallback,
                      "hours_mentioned": "; ".join(hrs),
                      "text_has_combination_of_education_and_experience": bool(re.search(r"combination of education and experience", p, re.I)),
                      "text_mentions_license_or_registration": bool(re.search(r"licens|registered|registration|certif", p, re.I)),

@@ -21,10 +21,10 @@ def spec(df, title, note, pct_cols=(), text_cols=()):
     return {"title": title, "note": note, "cols": cols, "data": data}
 
 reqs = requirements.build()
-reqs = reqs[["series", "opm_title", "requirement_kind", "hours_mentioned", "text_has_combination_of_education_and_experience", "text_mentions_license_or_registration", "text_mentions_accredited", "requirement_passage", "passage_ends_at", "opm_url"]]
+reqs = reqs[["series", "opm_title", "requirement_kind", "hours_mentioned", "text_has_combination_of_education_and_experience", "text_mentions_license_or_registration", "text_mentions_accredited", "requirement_passage", "passage_contains_experience_text", "passage_ends_at", "opm_url"]]
 tables = [
  spec(share, "Share of all new hires + transfers in that went into education-required series", "Denominator = every accession in scope, all series. Student-trainee series are shown separately; their requirement is school enrollment."),
- spec(reqs, "Specific degree / coursework requirement for each series (OPM's wording)", "Verbatim from OPM's qualification standard, from the start of the basic requirements to the first experience heading (or the end of the page). Click a passage to expand. Hours, license, accredited and combination columns are text matches on that passage."),
+ spec(reqs, "Specific degree / coursework requirement for each series (OPM's wording)", "Verbatim from OPM's qualification standard, from the start of the basic requirements to the first experience heading or experience subsection (or the end of the page). 'passage contains experience text' marks passages where a Specialized/General/Additional Experience or Quality Ranking marker is still inside. Click a passage to expand. Hours, license, accredited and combination columns are text matches on that passage."),
  spec(res.drop(columns=["hiring_any_year"]), "Every education-required series: hires by effective year", "Percent columns are % of all new hires + transfers in that year. 2026 is partial (through the October 2026 release)."),
 ]
 html = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>OPM education-required hires</title>

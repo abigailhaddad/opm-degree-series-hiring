@@ -12,7 +12,7 @@ code("counts, pct, by_tier = share_table(con, tiers, res)\ndisplay(counts)\ndisp
 md("## The tab: every education-required series")
 code("res.drop(columns=['hiring_any_year']).style.hide(axis='index')")
 md("## Specific degree / coursework requirement for each series\nOPM's own wording, extracted verbatim by `requirements.py` from the scraped qualification standards (no paraphrasing), from the start of the basic requirements to the first experience heading or the end of the page. `hours_mentioned`, license, accredited and combination columns are text matches on that passage. The 23 student-trainee series all share one OPM standard.")
-code("import requirements\nreqs = requirements.build()\nreqs[['series','opm_title','requirement_kind','hours_mentioned','requirement_passage','passage_ends_at','opm_url']]")
+code("import requirements\nreqs = requirements.build()\nreqs[['series','opm_title','requirement_kind','hours_mentioned','requirement_passage','passage_contains_experience_text','passage_ends_at','opm_url']]")
 md("## Series actually hiring")
 code("""num=[f'hires_{y}' for y in YEARS]
 core=res[~res.requirement_kind.str.startswith('student enrollment')]
