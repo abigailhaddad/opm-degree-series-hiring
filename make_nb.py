@@ -1,0 +1,27 @@
+import nbformat as nbf
+nb=nbf.v4.new_notebook(); C=[]
+md=lambda s:C.append(nbf.v4.new_markdown_cell(s)); code=lambda s:C.append(nbf.v4.new_code_cell(s))
+md("""# Hires into OPM education-required occupations, 2024-2026
+
+**Series list:** GS series whose OPM qualification standard sets an education requirement (`tier == 'mandatory'` in `opm_series_tiers.json`, from the sibling `opm-educ-req` project). That tier is broader than "degree required": the student-trainee series require current school enrollment, nursing (0610) accepts a degree, associate degree or diploma, and most of the rest accept a degree *or* a combination of education and experience. `requirement_kind` separates these, and `opm_degree_series_evidence.csv` has OPM's text for each series. "Optional" series, where experience alone also qualifies, are not in the list.
+
+**Hires:** `impactproject/opm-ehri-data` accessions on Hugging Face: rows whose `accession_category` starts with `NEW HIRE` or `TRANSFER IN`, counted by `personnel_action_effective_date_yyyymm` year. The newest file version of each month is used, from 2024-01 on, so late-filed actions effective in 2024-26 are included. EHRI is taken as the source.""")
+code("from build import *\nimport pandas as pd\ntiers, mand = series_table()\ncon, files = load_hires()\nres = result_table(con, tiers, mand)\nprint(len(files), 'monthly files,', min(files), 'to', max(files))")
+md("## Share of all hires that went into education-required series\nDenominator: every new hire and transfer in, all series, including trades, other series not on OPM's GS list, and rows with a blank or invalid series code.")
+code("counts, pct, by_tier = share_table(con, tiers, res)\ndisplay(counts)\ndisplay(pct.add_suffix(' (%)'))\nby_tier")
+md("## The tab: every education-required series")
+code("res.drop(columns=['hiring_any_year']).style.hide(axis='index')")
+md("## Series actually hiring")
+code("""num=[f'hires_{y}' for y in YEARS]
+core=res[~res.requirement_kind.str.startswith('current student')]
+print('education-required series:', len(res), '| with >=1 hire in 2024-26:', int(res.hiring_any_year.sum()))
+for y in YEARS: print(y, 'series with >=1 hire:', int((res[f'hires_{y}']>0).sum()))
+core.assign(total=core[num].sum(axis=1)).sort_values('total', ascending=False).head(10)[['series','ehri_title']+num+['total']]""")
+md("""## What these numbers cover and don't
+- **2026 is partial:** files run through the 2026-10 release; later months and late filings are not in. 2025 will also grow as late filings arrive. Don't read a year-over-year change off the newest year.
+- **Version choice:** monthly files are replaced by newer versions, which can be smaller as OPM drops or corrects rows. The newest version of each month is used.
+- **Counted:** new hires (competitive, excepted, SES) plus transfers in (individual and mass). Other accession types do not appear in the data.
+- **Series codes** are joined on the 4-digit code. Hires in series not on OPM's GS list (wage-grade trades, 0456 Wildland Fire Management, blank/invalid codes) are in the denominator but not the numerator.
+- The education-required classification comes from `opm-educ-req`: automated over OPM's text plus manual overrides, not re-verified series by series here. 1102 Contracting is a judgment call (the OPM text mentions an experience route at some grades).
+- OPM's live pages were not re-checked; the requirement text is as scraped.""")
+nb.cells=C; nbf.write(nb,'degree_series_hiring.ipynb')
