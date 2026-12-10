@@ -3,7 +3,7 @@ import re, textwrap
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-COLS = [("Series", 0.000, "l"), ("Title", 0.045, "l"), ("OPM education requirement (opening words; full text in the xlsx)", 0.235, "l"), ("2024", 0.885, "r"), ("2025", 0.923, "r"), ("2026*", 0.961, "r"), ("Total", 1.0, "r")]
+COLS = [("Series", 0.000, "l"), ("Title", 0.045, "l"), ("OPM education requirement (opening words; full text in the CSV)", 0.235, "l"), ("2024", 0.885, "r"), ("2025", 0.923, "r"), ("2026*", 0.961, "r"), ("Total", 1.0, "r")]
 WRAP_TITLE, WRAP_REQ, LINES_PER_PAGE = 30, 108, 120
 
 

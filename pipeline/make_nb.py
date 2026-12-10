@@ -17,6 +17,19 @@ md("## Specific degree / coursework requirement for each series\nOPM's own wordi
 code("import requirements\nreqs = requirements.build()\nreqs[['series','opm_title','requirement_kind','hours_mentioned','requirement_passage','note','passage_contains_experience_text','passage_ends_at','opm_url']]")
 md("## Table for the README (image)\nEvery education-required series (student-trainee series excluded), OPM's requirement in its own words (opening words), and hire counts. Written to `../images/` and embedded in the README, so the README itself holds no numbers.")
 code("import os, requirements, render_table\nos.makedirs('../images', exist_ok=True)\nreqs_ix = requirements.build().set_index('series')\npaths = render_table.make_pngs(res, reqs_ix, max(files))\nfrom IPython.display import Image, display\nfor p in paths: display(Image(p))")
+md("## Downloadable tables\nThe main table is written to `../degree_series_hiring.csv`: every education-required series (student-trainee series included, marked in `requirement_kind`) with hires by year, the total, and OPM's full requirement text, sorted by total. Supporting tables go to this folder.")
+code("""import usajobs_spot_check as uc
+reqs_full = requirements.build()
+main = res.merge(reqs_full[['series','requirement_passage','note','opm_url']], on='series', how='left')
+main['total_hires_2024_26'] = main.hires_2024 + main.hires_2025 + main.hires_2026
+main = main.sort_values(['total_hires_2024_26','series'], ascending=[False, True])
+main = main[['series','opm_title','requirement_kind','hires_2024','hires_2025','hires_2026','total_hires_2024_26','requirement_passage','note','opm_url']].rename(columns={'requirement_passage':'opm_education_requirement'})
+main.to_csv('../degree_series_hiring.csv', index=False)
+counts.reset_index().rename(columns={'index':'group'}).join(pct.add_suffix(' (%)').reset_index(drop=True)).to_csv('share_of_all_hires.csv', index=False)
+excluded_table(con, tiers).to_csv('dropped_series.csv', index=False)
+d, by, samp, n_all = uc.run()
+by.merge(samp[['series','title','agency','opened','url','posting_education_excerpt']], on='series', how='left').to_csv('usajobs_spot_check.csv', index=False)
+print(len(main), 'series in the main table;', len(d), 'General Schedule postings in the spot check')""")
 md("## Series actually hiring")
 code("""num=[f'hires_{y}' for y in YEARS]
 core=res[~res.requirement_kind.str.startswith('student enrollment')]
