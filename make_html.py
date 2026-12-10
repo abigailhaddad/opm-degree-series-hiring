@@ -1,5 +1,5 @@
 """Writes tables.html: sortable, formatted tables (DataTables from CDN). Run after the notebooks' outputs exist."""
-import json, pandas as pd, build, techforce as t
+import json, pandas as pd, build
 
 tiers, mand = build.series_table(); con, _ = build.load_hires(); res = build.result_table(con, tiers, mand)
 counts, pct, _ = build.share_table(con, tiers, res)
@@ -7,11 +7,6 @@ share = counts.copy(); share.columns = [f"hires {c}" for c in share.columns]
 for c in pct.columns: share[f"% of all {c}"] = pct[c]
 share = share.reset_index().rename(columns={"index": "group"})
 
-tcon, _ = t.load()
-edu = t.education_table(tcon).reset_index().rename(columns={"grp": "group"})
-agency = t.by_agency(tcon)
-depts = t.top_depts(tcon, 3); dept = t.dept_table(tcon, depts); bur = t.treasury_bureaus(tcon)
-dept["department"] = dept["department"].astype(str); dept["group"] = dept["group"].astype(str)
 
 def spec(df, title, note, pct_cols=(), text_cols=()):
     cols = []
@@ -27,10 +22,6 @@ def spec(df, title, note, pct_cols=(), text_cols=()):
 tables = [
  spec(share, "Share of all new hires + transfers in that went into education-required series", "Denominator = every accession in scope, all series. Student-trainee series are shown separately; their requirement is school enrollment."),
  spec(res.drop(columns=["hiring_any_year"]), "Every education-required series: hires by effective year", "Percent columns are % of all new hires + transfers in that year. 2026 is partial (through the October 2026 release)."),
- spec(dept, "Top three departments by candidates: education by department and group", "Each department on its own, so agency coding is held fixed. Comparison-group counts are small (Treasury n=9)."),
- spec(bur, "Treasury by bureau (groups with at least 3)", "Within Treasury, coding differs sharply by bureau."),
- spec(edu, "Possible Tech Force hires vs other GS-14 2210 new hires: education as coded in EHRI", "Footprint, not a roster. EHRI education is coded very differently by agency; treat as a lower bound, not a degree rate."),
- spec(agency, "Same measure by agency (agencies with at least 8 in the group)", "Agency coding differences drive much of the raw gap."),
 ]
 html = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>OPM education-required hires</title>
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
