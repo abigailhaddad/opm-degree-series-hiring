@@ -8,6 +8,8 @@ share = counts.copy(); share.columns = [f"hires {c}" for c in share.columns]
 for c in pct.columns: share[f"% of all hires {c}"] = pct[c]
 share = share.reset_index().rename(columns={"index": "group"})
 series = res.drop(columns=["hiring_any_year"]).rename(columns=lambda c: c.replace("pct_of_all_", "% of all hires ").replace("_", " "))
+series.insert(series.columns.get_loc("hires 2026") + 1, "total hires 2024-26", series["hires 2024"] + series["hires 2025"] + series["hires 2026"])
+series = series.sort_values(["total hires 2024-26", "series"], ascending=[False, True])
 dropped = build.excluded_table(con, tiers)
 reqs = requirements.build()[["series", "opm_title", "requirement_kind", "requirement_passage", "note", "hours_mentioned", "text_has_combination_of_education_and_experience",
                              "text_mentions_license_or_registration", "text_mentions_accredited", "passage_contains_experience_text", "opm_url"]]
