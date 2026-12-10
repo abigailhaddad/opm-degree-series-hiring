@@ -15,6 +15,8 @@ md("## Series dropped because OPM lets you qualify on experience alone\nThe clas
 code("excluded_table(con, tiers)")
 md("## Specific degree / coursework requirement for each series\nOPM's own wording, extracted verbatim by `requirements.py` from the scraped qualification standards (no paraphrasing), from the start of the basic requirements to the first experience heading or the end of the page. Where the text is a hand decision (see `manual_cuts.json`), `cut_method` says `manual` and the reason is recorded there. `hours_mentioned`, license, accredited and combination columns are text matches on that passage. The student-trainee series all share one OPM standard.")
 code("import requirements\nreqs = requirements.build()\nreqs[['series','opm_title','requirement_kind','hours_mentioned','requirement_passage','note','passage_contains_experience_text','passage_ends_at','opm_url']]")
+md("## Table for the README (image)\nEvery education-required series (student-trainee series excluded), OPM's requirement in its own words (opening words), and hire counts. Written to `../images/` and embedded in the README, so the README itself holds no numbers.")
+code("import os, requirements, render_table\nos.makedirs('../images', exist_ok=True)\nreqs_ix = requirements.build().set_index('series')\npaths = render_table.make_pngs(res, reqs_ix, max(files))\nfrom IPython.display import Image, display\nfor p in paths: display(Image(p))")
 md("## Series actually hiring")
 code("""num=[f'hires_{y}' for y in YEARS]
 core=res[~res.requirement_kind.str.startswith('student enrollment')]
