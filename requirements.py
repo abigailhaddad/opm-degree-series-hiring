@@ -4,7 +4,7 @@ No paraphrasing: `requirement_passage` is OPM's own wording. Where the cut start
 Source text: opm_scraped_requirements_source.csv (scraped from OPM's GS qualification standards by ../opm-educ-req;
 engineering series use OPM's GS-0800 group PDF text, student-trainee series use the CSST group standard).
 """
-import html, re
+import html, json, re
 import pandas as pd
 
 PRIMARY = re.compile(r"^(Basic Requirements|Education:?$|Degree:?$|Qualification Requirements)", re.I)
@@ -15,7 +15,8 @@ STOP = re.compile(r"^(Specialized Experience|General Experience|Experience\b|Eva
 
 def clean(s):
     s = html.unescape(re.sub(r"<[^>]+>", " ", s))
-    return re.sub(r"\s+", " ", s.replace("\xa0", " ")).strip()
+    s = re.sub(r"\s+", " ", s.replace("\xa0", " ")).strip()
+    return re.sub(r"\s*Back to top\s*$", "", s, flags=re.I)
 
 
 def from_html(h):
@@ -63,6 +64,20 @@ def trim_at_text_marker(p):
 
 
 EXP_MARK = re.compile(r"Evaluation of Experience|Specialized Experience|General Experience|Additional Experience|Quality Ranking|Selective Placement", re.I)
+CUTS = json.load(open("manual_cuts.json"))
+
+
+def apply_manual(p, spec):
+    """Apply documented hand cuts. A marker that is not found is an error, never a silent skip."""
+    for a, b in spec["drop"]:
+        i = p.find(a)
+        assert i >= 0, f"manual cut start not found: {a[:60]}"
+        j = len(p) if b is None else p.find(b, i + len(a))
+        assert j >= 0, f"manual cut end not found: {b[:60]}"
+        p = (p[:i].rstrip() + " " + p[j:].lstrip()).strip()
+    return p
+
+
 HOURS = re.compile(r"(?:at least |a minimum of |minimum of |total(?:ing)? )?(\d+)\s+(semester|quarter)\s+hours?", re.I)
 
 
@@ -82,9 +97,13 @@ def build(src="opm_scraped_requirements_source.csv", kinds="opm_degree_series_ev
         if cut_method == "none" and r.requirement_kind != "student enrollment" and r.requirement_source != "eng_pdf":
             p2, how = trim_at_text_marker(p)
             if how: p, b, cut_method = p2, how, "text marker"
+        spec = CUTS["engineering_0800_group"] if r.requirement_source == "eng_pdf" else CUTS.get(r.series_num)
+        note = ""
+        if spec:
+            p = apply_manual(p, spec); b = "manual cut (see manual_cuts.json)"; cut_method = "manual"; note = spec.get("note", "")
         hrs = sorted({f"{n} {u.lower()} hours" for n, u in HOURS.findall(p)}, key=lambda x: int(x.split()[0]))
         rows.append({"series": r.series_num, "opm_title": r.series_title, "requirement_kind": r.requirement_kind,
-                     "requirement_passage": p, "passage_starts_at": a, "passage_ends_at": b, "cut_method": cut_method, "passage_contains_experience_text": bool(EXP_MARK.search(p)) and r.requirement_kind != "student enrollment", "whole_page_fallback": fallback,
+                     "requirement_passage": p, "passage_starts_at": a, "passage_ends_at": b, "cut_method": cut_method, "note": note, "passage_contains_experience_text": bool(EXP_MARK.search(p)) and r.requirement_kind != "student enrollment", "whole_page_fallback": fallback,
                      "hours_mentioned": "; ".join(hrs),
                      "text_has_combination_of_education_and_experience": bool(re.search(r"combination of education and experience", p, re.I)),
                      "text_mentions_license_or_registration": bool(re.search(r"licens|registered|registration|certif", p, re.I)),
