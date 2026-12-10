@@ -17,7 +17,7 @@ def make_pngs(res, reqs, asof, outdir="../images", per_page=LINES_PER_PAGE):
     rows = []
     for r in core.itertuples():
         q = reqs.loc[r.series]
-        title = re.sub(r"(\s+Series)?,?\s*\d{4}$", "", re.sub(r"^(GS-)?0*\d+\s+", "", q.opm_title))
+        title = re.sub(r"(\s+Series)?(,?\s*\d{4})?$", "", re.sub(r"^(GS-)?0*\d+\s*[–-]?\s*", "", q.opm_title))
         rows.append((r.series, textwrap.wrap(title, WRAP_TITLE), textwrap.wrap(lead(q.requirement_passage), WRAP_REQ), f"{r.hires_2024:,}", f"{r.hires_2025:,}", f"{r.hires_2026:,}"))
     pages, cur, n = [], [], 0
     for row in rows:
