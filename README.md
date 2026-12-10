@@ -18,6 +18,9 @@ Passages show the education requirement in OPM's own wording, not a summary. Kep
 
 How the cut is made, in order: (1) from the first Basic Requirements / Education / Degree heading to the first experience-type heading; (2) a narrow text cut at 'Evaluation of Experience' / 'Specialized Experience:' where that subsection sits below heading level; (3) hand decisions, made by reading every distinct passage, for series where those rules left experience, pilot-duty, grandfathering or other non-education text in (and for OPM's engineering group text), recorded with a reason in `manual_cuts.json` and applied by code. A marker that can't be found stops the build. `cut_method` says which applied. `note` records series where OPM also names a credential-only route (a certificate, license or registration, with no college education stated). `passage_contains_experience_text` marks any passage that still mentions experience (for example a table that pairs education with experience by grade). A check confirms that no semester or quarter hours on a series' page fall outside its passage, except the engineering 160-hour program credit rule, which is a grade-credit provision and was dropped on purpose. The student-trainee series share one OPM standard.
 
+## USAJOBS spot check
+`usajobs_spot_check.py` compares recent USAJOBS postings in these series with OPM's standard. It reads the announcement text from the `abigailhaddad/usajobs-scraping` Hugging Face dataset server-side with DuckDB (nothing is stored locally; months are set at the top of the script) and keeps General Schedule pay plans (GS, GM) only, because VA Title 38 and nonappropriated-fund plans follow other standards. Per series it reports how many postings state an education requirement, how many reproduce OPM's own wording (shared eight-word phrases with the OPM passage), and, for the dropped series, how many offer a literal 'OR four years of experience' route. Outputs: `usajobs_spot_check_by_series.csv`, and `usajobs_spot_check_sample.csv` (one posting per series, with its USAJOBS link and the education excerpt). These are text matches, not a reading of every posting.
+
 ## Weaknesses
 - The newest year is partial and late filings keep arriving; no year-over-year change should be read off it.
 - Newer file versions can drop rows; only the newest version of each month is used.
@@ -25,4 +28,4 @@ How the cut is made, in order: (1) from the first Basic Requirements / Education
 - The education classification is automated plus manual overrides and has not been re-verified series by series; some series accept a degree or a combination of education and experience.
 - Series outside OPM's GS list (wage-grade trades, blank or invalid codes) are in the denominator only.
 - OPM's pages block automated fetches, so requirement text is as scraped, not re-checked live.
-
+- The USAJOBS spot check covers only the months set in the script; postings often use an agency's own wording (VA especially), so a posting that does not reproduce OPM's text can still state the same requirement.
