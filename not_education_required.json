@@ -1,15 +1,55 @@
 {
   "_comment": "Series OPM's classification tool tagged 'mandatory' but whose OPM qualification standard offers a route that needs no education at all (an experience-only alternative), so they are NOT education-required. Found by two independent scans of the full OPM text (a regex on 'or ... N years of experience' and the HTML 'OR' alternative markers) and then read. 'anchor' is text that starts the quote; the quote shown in outputs is pulled from the OPM text by code, not retyped. judgment=true marks calls that are not an explicit 'OR Experience' route.",
-  "0101": {"anchor": "OR Four years of appropriate experience", "judgment": false},
-  "0130": {"anchor": "OR Experience: four years of appropriate experience", "judgment": false},
-  "0131": {"anchor": "OR Experience: four years of appropriate experience", "judgment": false},
-  "0190": {"anchor": "OR Experience: four years of appropriate experience", "judgment": false},
-  "0193": {"anchor": "OR Experience Four years of archeological work experience", "judgment": false},
-  "0480": {"anchor": "OR Experience: Four years of experience", "judgment": false},
-  "1015": {"anchor": "OR Four years of experience that provided knowledge comparable", "judgment": false},
-  "1221": {"anchor": "or Four years of scientific, technological, or engineering experience", "judgment": false},
-  "1226": {"anchor": "or Four years of experience in the field of industrial design", "judgment": false},
-  "1361": {"anchor": "or Experience General Experience (for GS-5 positions)", "judgment": false},
-  "1720": {"anchor": "or Four years of experience that demonstrated a thorough understanding", "judgment": false},
-  "0807": {"anchor": "Experience may be substituted for education to the extent that it provided the equivalent back-ground.", "judgment": true}
+  "0101": {
+    "anchor": "OR Four years of appropriate experience",
+    "judgment": false
+  },
+  "0130": {
+    "anchor": "OR Experience: four years of appropriate experience",
+    "judgment": false
+  },
+  "0131": {
+    "anchor": "OR Experience: four years of appropriate experience",
+    "judgment": false
+  },
+  "0190": {
+    "anchor": "OR Experience: four years of appropriate experience",
+    "judgment": false
+  },
+  "0193": {
+    "anchor": "OR Experience Four years of archeological work experience",
+    "judgment": false
+  },
+  "0480": {
+    "anchor": "OR Experience: Four years of experience",
+    "judgment": false
+  },
+  "1015": {
+    "anchor": "OR Four years of experience that provided knowledge comparable",
+    "judgment": false
+  },
+  "1221": {
+    "anchor": "or Four years of scientific, technological, or engineering experience",
+    "judgment": false
+  },
+  "1226": {
+    "anchor": "or Four years of experience in the field of industrial design",
+    "judgment": false
+  },
+  "1361": {
+    "anchor": "or Experience General Experience (for GS-5 positions)",
+    "judgment": false
+  },
+  "1720": {
+    "anchor": "or Four years of experience that demonstrated a thorough understanding",
+    "judgment": false
+  },
+  "0807": {
+    "anchor": "Experience may be substituted for education to the extent that it provided the equivalent back-ground.",
+    "judgment": true
+  },
+  "0808": {
+    "anchor": "In the absence of college courses, 5 years of such experience is required.",
+    "judgment": false
+  }
 }

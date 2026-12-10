@@ -1,0 +1,4 @@
+{
+  "_comment": "Education-required series that have no row in the classifier's list because OPM publishes their standard inside another series' page. The passage is taken from that page, from 'starts_at' to the end of the variant.",
+  "0414": {"title": "Entomology Series, 0414", "source_series": "0413", "starts_at": "Variant: Entomology Series 0413", "reason": "OPM's 0413 Physiology page also carries the Entomology (0414) standard: Degree in entomology (or related science with 16 semester hours in entomology), or a combination of education and experience."}
+}

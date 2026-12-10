@@ -8,7 +8,8 @@
         "Additional Experience and Training Provisions for Graduates of Engineering Programs:",
         null
       ]
-    ]
+    ],
+    "note": "OPM text also names a professional credential route (PE/EIT registration or FE exam) where it states no college education; kept in the list because the standard's main route is education."
   },
   "0512": {
     "reason": "Kept degree, combination, CPA certificate, graduate education. Dropped specialized experience by grade.",
@@ -17,7 +18,8 @@
         "Specialized Experience Qualifying specialized experience",
         null
       ]
-    ]
+    ],
+    "note": "OPM text also names a professional credential route (CPA certificate) where it states no college education; kept in the list because the standard's main route is education."
   },
   "0644": {
     "reason": "Kept the three education routes and the evaluation of qualifying coursework. Dropped acceptable-experience description and grade-level experience/graduate-credit rules.",
@@ -83,5 +85,210 @@
         null
       ]
     ]
+  },
+  "0401": {
+    "reason": "Dropped Interior pilot-duty requirements (FAA certificate, flight hours, medical): not education.",
+    "drop": [
+      [
+        "For Department of the Interior Positions",
+        null
+      ]
+    ]
+  },
+  "0460": {
+    "reason": "Dropped Interior pilot-duty requirements (FAA certificate, flight hours, medical): not education.",
+    "drop": [
+      [
+        "For Department of the Interior Positions",
+        null
+      ]
+    ]
+  },
+  "0482": {
+    "reason": "Dropped Interior pilot-duty requirements (FAA certificate, flight hours, medical): not education.",
+    "drop": [
+      [
+        "For Department of the Interior Positions",
+        null
+      ]
+    ]
+  },
+  "0486": {
+    "reason": "Dropped Interior pilot-duty requirements (FAA certificate, flight hours, medical): not education.",
+    "drop": [
+      [
+        "For Department of the Interior Positions",
+        null
+      ]
+    ]
+  },
+  "1301": {
+    "reason": "Dropped Interior pilot-duty requirements (FAA certificate, flight hours, medical): not education.",
+    "drop": [
+      [
+        "For Department of the Interior Positions",
+        null
+      ]
+    ]
+  },
+  "1313": {
+    "reason": "Dropped Interior pilot-duty requirements (FAA certificate, flight hours, medical): not education.",
+    "drop": [
+      [
+        "For Department of the Interior Positions",
+        null
+      ]
+    ]
+  },
+  "0485": {
+    "reason": "Dropped pilot-duty requirements (FAA certificates, flight hours, medical): not education.",
+    "drop": [
+      [
+        "Additional Requirements for Positions Involving Pilot Duties:",
+        null
+      ]
+    ]
+  },
+  "0413": {
+    "reason": "0413's OPM page also carries the 0414 Entomology variant text; dropped, it belongs to another series.",
+    "drop": [
+      [
+        "Variant: Entomology Series 0413",
+        null
+      ]
+    ]
+  },
+  "0602": {
+    "reason": "Kept degree, licensure, graduate training. Dropped GS-12+ graduate-training years, interview, residency-substitution and teaching-experience commentary.",
+    "drop": [
+      [
+        "Additional Requirements for Grades GS-12 and Above",
+        null
+      ]
+    ]
+  },
+  "0603": {
+    "reason": "Kept PA program, certification, licensure and the GS-7 education options. Dropped the GS-9 to GS-12+ grade ladder (master's/doctorate or experience).",
+    "drop": [
+      [
+        "Basic Requirements for the GS-9 (or equivalent) Grade Level",
+        null
+      ]
+    ]
+  },
+  "0610": {
+    "reason": "Kept education, foreign-school, APN and licensure sections. Dropped the experience section and the grade-by-grade ladder.",
+    "drop": [
+      [
+        "Experience The work experience must have equipped",
+        null
+      ]
+    ]
+  },
+  "0630": {
+    "reason": "Dropped the grandfathering note (not a requirement) and an identical repeated 'Variant' copy of the same text.",
+    "drop": [
+      [
+        "Note:: Employees currently assigned to positions in this occupational series as of September 2017 will be considered to have met the basic requirements for the position occupied.",
+        "Variant:"
+      ],
+      [
+        "Variant: Dietetics and Nutrition Series 0630",
+        null
+      ]
+    ]
+  },
+  "0631": {
+    "reason": "Dropped the grandfathering note for current employees (not a requirement).",
+    "drop": [
+      [
+        "Note:: Employees currently assigned to positions in this occupational series as of September 2017 will be considered to have met the basic requirements for the position occupied.",
+        "Education:"
+      ]
+    ]
+  },
+  "0633": {
+    "reason": "Dropped the grandfathering note for current employees (not a requirement).",
+    "drop": [
+      [
+        "Note:: Employees currently assigned to positions in this occupational series as of September 2017 will be considered to have met the basic requirements for the position occupied.",
+        "Education:"
+      ]
+    ]
+  },
+  "0635": {
+    "reason": "Dropped the clinical-practice evaluation paragraph (training/experience, not education).",
+    "drop": [
+      [
+        "Evaluation of Clinical Practice:",
+        "Note::"
+      ]
+    ]
+  },
+  "0662": {
+    "reason": "Kept education and licensure. Dropped the GS-12+ residency/experience ladder.",
+    "drop": [
+      [
+        "Basic Requirements for the GS-11 (or equivalent) Grade Level",
+        null
+      ]
+    ]
+  },
+  "1501": {
+    "reason": "Dropped the series definition.",
+    "drop": [
+      [
+        "Series definition:",
+        "Basic Requirements:"
+      ]
+    ]
+  },
+  "1550": {
+    "reason": "Dropped the series definition.",
+    "drop": [
+      [
+        "Series Definition:",
+        "Basic Requirements:"
+      ]
+    ]
+  },
+  "1560": {
+    "reason": "Dropped the associated-group-standard pointer.",
+    "drop": [
+      [
+        "Qualifications Standard for Data Science Series, 1560 Associated Group Standard",
+        "Basic Requirements:"
+      ]
+    ]
+  },
+  "0510": {
+    "reason": "No text cut; note only.",
+    "note": "OPM text also names a professional credential route (CPA/CIA certificate plus 4 years of experience) where it states no college education; kept in the list because the standard's main route is education.",
+    "drop": []
+  },
+  "0511": {
+    "reason": "No text cut; note only.",
+    "note": "OPM text also names a professional credential route (CPA/CIA certificate plus 4 years of experience) where it states no college education; kept in the list because the standard's main route is education.",
+    "drop": []
+  },
+  "0690": {
+    "reason": "No text cut; note only.",
+    "note": "OPM text also names a professional credential route (Board certification) where it states no college education; kept in the list because the standard's main route is education.",
+    "drop": []
+  },
+  "1373": {
+    "reason": "No text cut; note only.",
+    "note": "OPM text also names a professional credential route (state land-surveyor registration) where it states no college education; kept in the list because the standard's main route is education.",
+    "drop": []
+  },
+  "1386": {
+    "reason": "No text cut; note only.",
+    "note": "OPM text also names a professional credential route (PE registration or Engineer-in-Training exam plus 4 years of education/training/experience) where it states no college education; kept in the list because the standard's main route is education.",
+    "drop": []
+  },
+  "1710": {
+    "reason": "No text cut; note only.",
+    "note": "OPM text also names a professional credential route (teacher or school-administrator license/certificate) where it states no college education; kept in the list because the standard's main route is education.",
+    "drop": []
   }
 }

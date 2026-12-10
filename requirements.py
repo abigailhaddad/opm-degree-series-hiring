@@ -60,7 +60,8 @@ TEXT_STOP = re.compile(r"Evaluation of Experience|Specialized Experience:")
 
 def trim_at_text_marker(p):
     m = TEXT_STOP.search(p)
-    return (p[:m.start()].strip(), "text marker: " + m.group(0).strip()) if m and m.start() > 100 else (p, "")
+    if not (m and m.start() > 100): return p, ""
+    return re.sub(r"\s*Evaluation of$", "", p[:m.start()].strip()), "text marker: " + m.group(0).strip()
 
 
 EXP_MARK = re.compile(r"Evaluation of Experience|Specialized Experience|General Experience|Additional Experience|Quality Ranking|Selective Placement", re.I)
@@ -102,7 +103,9 @@ def build(src="opm_scraped_requirements_source.csv", kinds="opm_degree_series_ev
         spec = CUTS["engineering_0800_group"] if r.requirement_source == "eng_pdf" else CUTS.get(r.series_num)
         note = ""
         if spec:
-            p = apply_manual(p, spec); b = "manual cut (see manual_cuts.json)"; cut_method = "manual"; note = spec.get("note", "")
+            note = spec.get("note", "")
+            if spec["drop"]:
+                p = apply_manual(p, spec); b = "manual cut (see manual_cuts.json)"; cut_method = "manual"
         hrs = sorted({f"{n} {u.lower()} hours" for n, u in HOURS.findall(p)}, key=lambda x: int(x.split()[0]))
         rows.append({"series": r.series_num, "opm_title": r.series_title, "requirement_kind": r.requirement_kind,
                      "requirement_passage": p, "passage_starts_at": a, "passage_ends_at": b, "cut_method": cut_method, "note": note, "passage_contains_experience_text": bool(EXP_MARK.search(p)) and r.requirement_kind != "student enrollment", "whole_page_fallback": fallback,
@@ -111,4 +114,17 @@ def build(src="opm_scraped_requirements_source.csv", kinds="opm_degree_series_ev
                      "text_mentions_license_or_registration": bool(re.search(r"licens|registered|registration|certif", p, re.I)),
                      "text_mentions_accredited": bool(re.search(r"accredit", p, re.I)),
                      "passage_chars": len(p), "opm_url": r.url})
+    add = json.load(open("added_series.json")); add.pop("_comment")
+    srcall = pd.read_csv(src, dtype=str).fillna("").set_index("series_num")
+    for sid, a in add.items():
+        full = clean(srcall.loc[a["source_series"]].requirement_html); i = full.find(a["starts_at"]); assert i >= 0
+        p = full[i:]; hrs = sorted({f"{n} {u.lower()} hours" for n, u in HOURS.findall(p)}, key=lambda x: int(x.split()[0]))
+        rows.append({"series": sid, "opm_title": a["title"], "requirement_kind": "degree", "requirement_passage": p,
+                     "passage_starts_at": a["starts_at"], "passage_ends_at": "END OF VARIANT", "whole_page_fallback": "",
+                     "cut_method": "added series", "note": a["reason"], "passage_contains_experience_text": False,
+                     "hours_mentioned": "; ".join(hrs),
+                     "text_has_combination_of_education_and_experience": bool(re.search(r"combination of education and experience", p, re.I)),
+                     "text_mentions_license_or_registration": bool(re.search(r"licens|registered|registration|certif", p, re.I)),
+                     "text_mentions_accredited": bool(re.search(r"accredit", p, re.I)),
+                     "passage_chars": len(p), "opm_url": srcall.loc[a["source_series"]].url})
     return pd.DataFrame(rows).sort_values("series").reset_index(drop=True)

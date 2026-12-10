@@ -17,6 +17,7 @@ series,opm_title,requirement_kind,mandatory_type,text_mentions_experience_alone,
 0408,GS-408 Ecology,degree,qualification,False,ECOLOGY,97,11,7,0.035,0.009,0.004,True
 0410,GS-410 Zoology,degree,qualification,False,ZOOLOGY,1,0,0,0.0,0.0,0.0,True
 0413,GS-413 Physiology,degree,qualification,False,PHYSIOLOGY,32,9,10,0.012,0.007,0.006,True
+0414,"Entomology Series, 0414",degree,qualification,False,ENTOMOLOGY,22,9,9,0.008,0.007,0.006,True
 0415,GS-415 Toxicology,degree,qualification,False,TOXICOLOGY,40,5,29,0.014,0.004,0.018,True
 0430,GS-430 Botany,degree,qualification,False,BOTANY,29,0,4,0.011,0.0,0.003,True
 0434,GS-434 Plant Pathology,degree,qualification,False,PLANT PATHOLOGY,12,5,3,0.004,0.004,0.002,True
@@ -64,7 +65,6 @@ series,opm_title,requirement_kind,mandatory_type,text_mentions_experience_alone,
 0803,GS-803 Safety Engineering,degree,qualification,False,SAFETY ENGINEERING,32,5,15,0.012,0.004,0.009,True
 0804,GS-804 Fire Protection Engineering,degree,qualification,False,FIRE PROTECTION ENGINEERING,21,12,13,0.008,0.01,0.008,True
 0806,GS-806 Materials Engineering,degree,qualification,False,MATERIALS ENGINEERING,89,27,84,0.032,0.021,0.053,True
-0808,GS-808 Architecture,degree,professional,False,ARCHITECTURE,279,50,59,0.101,0.04,0.037,True
 0810,GS-810 Civil Engineering,degree,qualification,False,CIVIL ENGINEERING,1101,218,216,0.399,0.173,0.136,True
 0819,GS-819 Environmental Engineering,degree,qualification,False,ENVIRONMENTAL ENGINEERING,223,40,43,0.081,0.032,0.027,True
 0830,GS-830 Mechanical Engineering,degree,qualification,False,MECHANICAL ENGINEERING,1202,399,1049,0.436,0.317,0.661,True

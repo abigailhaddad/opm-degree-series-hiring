@@ -24,7 +24,11 @@ def series_table():
     m = m.merge(ev, on="series_num", how="left")
     ex = json.load(open("not_education_required.json")); ex.pop("_comment")
     assert set(ex) <= set(m.series_num), "excluded series not in the mandatory tier"
-    m = m[~m.series_num.isin(ex)].reset_index(drop=True)
+    m = m[~m.series_num.isin(ex)]
+    add = json.load(open("added_series.json")); add.pop("_comment")
+    extra = pd.DataFrame([{"series_num": s, "series_title": a["title"], "tier": "mandatory", "mandatory_type": "qualification",
+                           "requirement_kind": "degree", "text_mentions_experience_alone": "False"} for s, a in add.items()])
+    m = pd.concat([m, extra], ignore_index=True).sort_values("series_num").reset_index(drop=True)
     assert m.requirement_kind.notna().all()
     m.loc[m.requirement_kind == "student enrollment", "mandatory_type"] = ""  # professional/qualification applies to degree series only
     return tiers, m
@@ -83,9 +87,14 @@ def totals(con):
 
 def share_table(con, tiers, res):
     """Denominator = every accession in scope. Rows reconcile to the total."""
-    con.register("tiers", tiers[["series_num", "tier"]])
-    d = con.sql("""select h.eff_year y, case when t.series_num is null then 'series not on OPM GS list (trades/wage grade, other)' else 'OPM tier: ' || t.tier end grp, count(*) n
-        from hires h left join tiers t on t.series_num = h.series where eff_year >= '2024' group by 1, 2""").df()
+    ex = json.load(open("not_education_required.json")); ex.pop("_comment")
+    lab = {s: "OPM tier: " + t for s, t in zip(tiers.series_num, tiers.tier)}
+    for s in ex: lab[s] = "dropped: OPM allows an experience-only route"
+    for s, k in zip(res.series, res.requirement_kind):
+        lab[s] = "student-trainee series (enrollment requirement)" if k == "student enrollment" else "education-required series"
+    con.register("lab", pd.DataFrame({"series": list(lab), "grp": list(lab.values())}))
+    d = con.sql("""select h.eff_year y, coalesce(l.grp, 'series not on OPM GS list (trades/wage grade, other)') grp, count(*) n
+        from hires h left join lab l on l.series = h.series where eff_year >= '2024' group by 1, 2""").df()
     p = d.pivot(index="grp", columns="y", values="n").fillna(0).astype(int)
     p.columns = [int(c) for c in p.columns]
     tot = p.sum()
@@ -99,6 +108,7 @@ def share_table(con, tiers, res):
     out = pd.DataFrame(rows).T
     out.loc[f"all {len(res)} education-required series incl. student trainee"] = out.iloc[1] + out.iloc[2]
     pct = (100 * out.div(tot, axis=1)).round(1)
+    assert (p.loc["education-required series"] == out.iloc[1]).all(), "by-group table disagrees with series table"
     return out, pct, p
 
 
