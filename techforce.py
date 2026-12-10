@@ -21,7 +21,7 @@ def load():
     con = duckdb.connect()
     plist = ",".join(f"'{p}'" for p in paths)
     con.execute(f"""create table it as
-      select personnel_action_effective_date_yyyymm eff, appointment_type_code, pay_plan_code, grade, agency,
+      select personnel_action_effective_date_yyyymm eff, appointment_type_code, pay_plan_code, grade, agency, agency_subelement,
              education_level_code, education_level, education_level_bracket,
              date_diff('day', make_date(cast(substr(personnel_action_effective_date_yyyymm,1,4) as int),
                        cast(substr(personnel_action_effective_date_yyyymm,5,2) as int), 1),
@@ -93,3 +93,36 @@ def same_agency(con, min_n=8):
     both = c.index.intersection(o.index)
     return pd.DataFrame({"candidates_n": c.loc[both, "n"], "candidates_pct_ba": c.loc[both, "pct_bachelors_or_higher"],
                          "other_n": o.loc[both, "n"], "other_pct_ba": o.loc[both, "pct_bachelors_or_higher"]})
+
+
+def top_depts(con, k=3):
+    """The k departments/agencies with the most candidates."""
+    con.register("m", membership(con).df())
+    return con.sql(f"select agency from m where grp='candidates' group by 1 order by count(*) desc limit {k}").df().agency.tolist()
+
+
+def dept_table(con, depts):
+    """Per department, per group: n and education shares. Same agency in every row, so reporting practice is held fixed."""
+    con.register("m", membership(con).df())
+    deg = ",".join(f"'{c}'" for c in DEGREE_CODES)
+    names = ",".join(f"'{d}'" for d in depts)
+    df = con.sql(f"""select agency department, grp "group", count(*) n,
+        count(*) filter (education_level_code in ({deg})) bachelors_or_higher,
+        round(100.0*count(*) filter (education_level_code in ({deg}))/count(*),1) pct_bachelors_or_higher,
+        count(*) filter (education_level_bracket='HIGH SCHOOL OR LESS') coded_high_school_or_less,
+        round(100.0*count(*) filter (education_level_bracket='HIGH SCHOOL OR LESS')/count(*),1) pct_coded_high_school_or_less,
+        count(*) filter (education_level_bracket='NO DATA REPORTED') no_data
+        from m where agency in ({names}) group by 1,2""").df()
+    df["group"] = pd.Categorical(df["group"], GROUPS)
+    df["department"] = pd.Categorical(df["department"], depts)
+    return df.sort_values(["department", "group"]).reset_index(drop=True)
+
+
+def treasury_bureaus(con):
+    """Within Treasury: sub-element by group, to see whether one bureau drives the pattern."""
+    con.register("m", membership(con).df())
+    deg = ",".join(f"'{c}'" for c in DEGREE_CODES)
+    return con.sql(f"""select agency_subelement bureau, grp "group", count(*) n,
+        round(100.0*count(*) filter (education_level_code in ({deg}))/count(*),1) pct_bachelors_or_higher,
+        round(100.0*count(*) filter (education_level_bracket='HIGH SCHOOL OR LESS')/count(*),1) pct_coded_high_school_or_less
+        from m where agency='DEPARTMENT OF TREASURY' group by 1,2 having count(*)>=3 order by 3 desc""").df()

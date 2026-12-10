@@ -20,6 +20,8 @@ md("## Why the headline gap can't be trusted: agency mix and agency-specific cod
 code("display(t.agency_mix(con))\nt.by_agency(con)")
 md("## Same agency, both groups (agencies with at least 8 in each)")
 code("t.same_agency(con)")
+md("## Top three departments by candidates, each on its own\nWithin one department the agency's coding practice is held fixed. Treasury is split by bureau because one bureau supplies most of its candidates.")
+code("depts = t.top_depts(con, 3)\ndisplay(t.dept_table(con, depts))\nt.treasury_bureaus(con)")
 md("""## What this does and doesn't show
 - **Agency mix differs sharply.** Candidates are mostly Treasury; the comparison group is spread across other agencies. A raw gap between groups mixes program differences with agency reporting differences.
 - **EHRI education is coded inconsistently by agency.** Some agencies show almost no one above high school for roles that routinely need a degree (see the agency table). Treat any share here as a lower bound at best, and not as the share who actually hold degrees.

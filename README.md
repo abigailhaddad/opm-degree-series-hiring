@@ -20,6 +20,6 @@ Run `degree_series_hiring.ipynb` (uses `build.py`; `make_nb.py` regenerates the 
 - OPM's pages block automated fetches, so requirement text is as scraped, not re-checked live.
 
 ## Tech Force comparison
-`techforce_education.ipynb` (uses `techforce.py`) compares the education field for hires who look like U.S. Tech Force hires against other GS-14 series 2210 new hires. EHRI has no program flag, so the footprint (2210, GS-13/14, roughly two-year term; plus a narrower Schedule A tier) is borrowed from the `techforce-ehri` project and is an inference, not a roster. Outputs: `techforce_education_by_group.csv`, `techforce_education_by_agency.csv`, and two tabs in the xlsx.
+`techforce_education.ipynb` (uses `techforce.py`) compares the education field for hires who look like U.S. Tech Force hires against other GS-14 series 2210 new hires. EHRI has no program flag, so the footprint (2210, GS-13/14, roughly two-year term; plus a narrower Schedule A tier) is borrowed from the `techforce-ehri` project and is an inference, not a roster. Outputs: `techforce_education_by_group.csv`, `techforce_education_by_agency.csv`, `techforce_education_top_departments.csv` (the three departments with the most candidates, each on its own), `techforce_education_treasury_bureaus.csv`, and tabs in the xlsx.
 
 Weaknesses specific to this part: EHRI education is coded very differently by agency, the groups have very different agency mixes, and the newest months are incomplete. Read the shares as lower bounds at best.
